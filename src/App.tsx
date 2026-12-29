@@ -1,7 +1,9 @@
+import BooksPage from "./pages/BooksPage"
+
 function App() {
   return (
     <main>
-      <h1>Library Book Lending</h1>
+      <BooksPage />
     </main>
   )
 }

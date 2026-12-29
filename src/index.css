@@ -15,3 +15,15 @@ main {
   margin: 0 auto;
   padding: 1rem;
 }
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+
+.book-card {
+  border: 1px solid #d0d7de;
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
