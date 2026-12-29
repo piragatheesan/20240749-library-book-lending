@@ -1,24 +1,15 @@
-import { useEffect, useState } from 'react'
-import type { Book } from '../types/Book'
-import { getBooks } from '../services/bookService'
+import { useEffect } from 'react'
+import { useBookStore } from '../store/bookStore'
 
 export function useBooks() {
-  const [books, setBooks] = useState<Book[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
+  const books = useBookStore((state) => state.books)
+  const loading = useBookStore((state) => state.loading)
+  const error = useBookStore((state) => state.error)
+  const loadBooks = useBookStore((state) => state.loadBooks)
 
   useEffect(() => {
-    async function load() {
-      try {
-        setBooks(await getBooks())
-      } catch {
-        setError('Could not load books. Please try again.')
-      } finally {
-        setLoading(false)
-      }
-    }
-    load()
-  }, [])
+    loadBooks()
+  }, [loadBooks])
 
   return { books, loading, error }
 }
