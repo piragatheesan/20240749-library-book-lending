@@ -1,6 +1,9 @@
 import BookCard from '../components/BookCard'
 import { useBooks } from '../hooks/useBooks'
 import { useBookStore } from '../store/bookStore'
+import PageTitle from '../components/PageTitle'
+import LoadingMessage from '../components/LoadingMessage'
+import ErrorMessage from '../components/ErrorMessage'
 
 function BooksPage() {
   const { books, loading, error } = useBooks()
@@ -12,13 +15,13 @@ function BooksPage() {
     }
   }
 
-  if (loading) return <p>Loading books...</p>
-  if (error) return <p role="alert">{error}</p>
-  if (books.length === 0) return <p>No books found.</p>
+  if (loading) return <LoadingMessage />
+  if (error) return <ErrorMessage message={error} />
+  if (books.length === 0) return <PageTitle text="No books found." />
 
   return (
     <section>
-      <h1>Library Books</h1>
+      <PageTitle text="Library Books" />
       <p>Changes are kept in memory only and reset when you refresh the page.</p>
       <div className="book-grid">
         {books.map((book) => (
