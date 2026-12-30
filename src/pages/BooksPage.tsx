@@ -17,7 +17,7 @@ function BooksPage() {
 
   if (loading) return <LoadingMessage />
   if (error) return <ErrorMessage message={error} />
-  if (books.length === 0) return <PageTitle text="No books found." />
+  if (books.length === 0) return <p>No books found.</p>
 
   return (
     <section>

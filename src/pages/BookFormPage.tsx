@@ -1,5 +1,8 @@
 import { useNavigate, useParams } from 'react-router-dom'
 import BookForm from '../components/BookForm'
+import ErrorMessage from '../components/ErrorMessage'
+import LoadingMessage from '../components/LoadingMessage'
+import PageTitle from '../components/PageTitle'
 import { useBooks } from '../hooks/useBooks'
 import { useBookStore } from '../store/bookStore'
 import type { Book } from '../types/Book'
@@ -23,13 +26,13 @@ function BookFormPage() {
     navigate('/')
   }
 
-  if (loading) return <p>Loading...</p>
-  if (error) return <p role="alert">{error}</p>
+  if (loading) return <LoadingMessage />
+  if (error) return <ErrorMessage message={error} />
   if (id && !existing) return <p>Book not found.</p>
 
   return (
     <section>
-      <h1>{existing ? 'Edit Book' : 'Add Book'}</h1>
+      <PageTitle text={existing ? 'Edit Book' : 'Add Book'} />
       <BookForm key={id ?? 'new'} initialBook={existing} onSave={handleSave} />
     </section>
   )

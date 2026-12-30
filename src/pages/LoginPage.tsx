@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
-import FormField from '../components/FormField'
-import { useAuthStore } from '../store/authStore'
 import Button from '../components/Button'
+import FormField from '../components/FormField'
+import PageTitle from '../components/PageTitle'
+import { useAuthStore } from '../store/authStore'
 
 function LoginPage() {
   const [username, setUsername] = useState('')
@@ -25,7 +26,7 @@ function LoginPage() {
 
   return (
     <section>
-      <h1>Login</h1>
+      <PageTitle text="Login" />
       <form onSubmit={handleSubmit} noValidate>
         <FormField id="username" label="Username" value={username}
           error={touched.username ? usernameError : undefined}
