@@ -2,18 +2,19 @@ interface FormFieldProps {
   id: string
   label: string
   value: string
+  type?: string
   error?: string
   onChange: (value: string) => void
   onBlur: () => void
 }
 
-function FormField({ id, label, value, error, onChange, onBlur }: FormFieldProps) {
+function FormField({ id, label, value, type = 'text', error, onChange, onBlur }: FormFieldProps) {
   return (
     <div className="form-field">
       <label htmlFor={id}>{label}</label>
       <input
         id={id}
-        type="text"
+        type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         onBlur={onBlur}

@@ -1,5 +1,43 @@
+import { useState } from 'react'
+import type { FormEvent } from 'react'
+import { useNavigate } from 'react-router-dom'
+import FormField from '../components/FormField'
+import { useAuthStore } from '../store/authStore'
+
 function LoginPage() {
-  return <h1>Login</h1>
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
+  const [touched, setTouched] = useState({ username: false, password: false })
+  const login = useAuthStore((state) => state.login)
+  const navigate = useNavigate()
+
+  const usernameError = username.trim().length < 3 ? 'Username must be at least 3 characters' : ''
+  const passwordError = password.length < 6 ? 'Password must be at least 6 characters' : ''
+  const hasErrors = usernameError !== '' || passwordError !== ''
+
+  function handleSubmit(e: FormEvent) {
+    e.preventDefault()
+    if (hasErrors) return
+    login()
+    navigate('/')
+  }
+
+  return (
+    <section>
+      <h1>Login</h1>
+      <form onSubmit={handleSubmit} noValidate>
+        <FormField id="username" label="Username" value={username}
+          error={touched.username ? usernameError : undefined}
+          onChange={setUsername}
+          onBlur={() => setTouched({ ...touched, username: true })} />
+        <FormField id="password" label="Password" type="password" value={password}
+          error={touched.password ? passwordError : undefined}
+          onChange={setPassword}
+          onBlur={() => setTouched({ ...touched, password: true })} />
+        <button type="submit" disabled={hasErrors}>Log in</button>
+      </form>
+    </section>
+  )
 }
 
 export default LoginPage
