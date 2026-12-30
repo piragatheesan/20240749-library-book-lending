@@ -30,7 +30,7 @@ function BookFormPage() {
   return (
     <section>
       <h1>{existing ? 'Edit Book' : 'Add Book'}</h1>
-      <BookForm initialBook={existing} onSave={handleSave} />
+      <BookForm key={id ?? 'new'} initialBook={existing} onSave={handleSave} />
     </section>
   )
 }

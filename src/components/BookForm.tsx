@@ -27,7 +27,7 @@ function validate(title: string, author: string, category: string, year: string)
 
   const yearNumber = Number(year)
   if (year.trim() === '') errors.year = 'Year is required'
-  else if (isNaN(yearNumber) || yearNumber < 1000 || yearNumber > new Date().getFullYear()) {
+  else if (!Number.isInteger(yearNumber) || yearNumber < 1000 || yearNumber > new Date().getFullYear()) {
     errors.year = 'Enter a valid year (1000 to this year)'
   }
 
