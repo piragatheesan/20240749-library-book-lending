@@ -1,4 +1,4 @@
-import { useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import BookForm from '../components/BookForm'
 import ErrorMessage from '../components/ErrorMessage'
 import LoadingMessage from '../components/LoadingMessage'
@@ -23,12 +23,12 @@ function BookFormPage() {
       const newId = books.length > 0 ? Math.max(...books.map((b) => b.id)) + 1 : 1
       addBook({ ...data, id: newId })
     }
-    navigate('/')
+    navigate('/', { state: { message: existing ? 'Book updated' : 'Book added' } })
   }
 
   if (loading) return <LoadingMessage />
   if (error) return <ErrorMessage message={error} />
-  if (id && !existing) return <p>Book not found.</p>
+  if (id && !existing) return <p>Book not found. <Link to="/">Back to books</Link></p>
 
   return (
     <section>

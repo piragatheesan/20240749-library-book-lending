@@ -76,3 +76,5 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 
 nav a:focus-visible, nav button:focus-visible { outline-color: #ffffff; }
+
+.book-card { padding: 0; }
