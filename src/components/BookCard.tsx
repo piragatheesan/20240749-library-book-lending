@@ -14,6 +14,7 @@ function BookCard({ book, onDelete }: BookCardProps) {
       <p>{book.author}</p>
       <p>{book.category} · {book.year}</p>
       <p>{book.available ? 'Available' : 'On loan'}</p>
+      <p><Link to={`/books/${book.id}/edit`}>Edit</Link></p>
       <Button label="Delete" onClick={() => onDelete(book.id)} />
     </article>
   )

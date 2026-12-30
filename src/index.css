@@ -34,3 +34,15 @@ nav {
   padding: 1rem;
   border-bottom: 1px solid #d0d7de;
 }
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  max-width: 24rem;
+  margin-bottom: 1rem;
+}
+
+.field-error {
+  color: #b42318;
+  margin: 0.25rem 0 0;
+}

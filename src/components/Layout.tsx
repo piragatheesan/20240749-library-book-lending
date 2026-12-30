@@ -6,6 +6,7 @@ function Layout() {
       <header>
         <nav>
           <Link to="/">Books</Link>
+          <Link to="/books/new">Add Book</Link>
           <Link to="/login">Login</Link>
         </nav>
       </header>
