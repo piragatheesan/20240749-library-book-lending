@@ -3,6 +3,7 @@ import type { FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import FormField from '../components/FormField'
 import { useAuthStore } from '../store/authStore'
+import Button from '../components/Button'
 
 function LoginPage() {
   const [username, setUsername] = useState('')
@@ -34,7 +35,7 @@ function LoginPage() {
           error={touched.password ? passwordError : undefined}
           onChange={setPassword}
           onBlur={() => setTouched({ ...touched, password: true })} />
-        <button type="submit" disabled={hasErrors}>Log in</button>
+        <Button type="submit" label="Log in" disabled={hasErrors} />
       </form>
     </section>
   )

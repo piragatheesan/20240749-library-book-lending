@@ -1,11 +1,13 @@
 interface ButtonProps {
   label: string
-  onClick: () => void
+  type?: 'button' | 'submit'
+  disabled?: boolean
+  onClick?: () => void
 }
 
-function Button({ label, onClick }: ButtonProps) {
+function Button({ label, type = 'button', disabled, onClick }: ButtonProps) {
   return (
-    <button type="button" onClick={onClick}>
+    <button type={type} disabled={disabled} onClick={onClick}>
       {label}
     </button>
   )
