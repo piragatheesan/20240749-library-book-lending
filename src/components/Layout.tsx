@@ -1,8 +1,15 @@
-import { Link, Outlet } from 'react-router-dom'
+import { Link, Outlet, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '../store/authStore'
+import Button from './Button'
 
 function Layout() {
   const { token, logout } = useAuthStore()
+  const navigate = useNavigate()
+
+  function handleLogout() {
+    logout()
+    navigate('/login')
+  }
 
   return (
     <>
@@ -11,7 +18,7 @@ function Layout() {
           <Link to="/">Books</Link>
           {token && <Link to="/books/new">Add Book</Link>}
           {token
-            ? <button type="button" onClick={logout}>Logout</button>
+            ? <Button label="Logout" onClick={handleLogout} />
             : <Link to="/login">Login</Link>}
         </nav>
       </header>
