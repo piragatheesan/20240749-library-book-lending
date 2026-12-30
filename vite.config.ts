@@ -9,4 +9,5 @@ export default defineConfig({
     environment: 'happy-dom',
     setupFiles: './src/setupTests.ts',
   },
+  base: '/20240749-library-book-lending/',
 })
