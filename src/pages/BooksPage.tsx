@@ -13,6 +13,7 @@ function BooksPage() {
   const location = useLocation()
   const savedState = location.state as { message?: string } | null
   const [message, setMessage] = useState(savedState?.message ?? '')
+  const categories = [...new Set(books.map((book) => book.category))]
 
   function handleDelete(id: number) {
     if (window.confirm('Are you sure you want to delete this book?')) {
@@ -30,11 +31,18 @@ function BooksPage() {
       {message && <p className="success" role="status">{message}</p>}
       <p>Changes are kept in memory only and reset when you refresh the page.</p>
       {books.length === 0 && <p>No books found.</p>}
-      <div className="book-grid">
-        {books.map((book) => (
-          <BookCard key={book.id} book={book} onDelete={handleDelete} />
-        ))}
-      </div>
+      {categories.map((category) => (
+        <section key={category}>
+          <h2 className="genre-title">{category}</h2>
+          <div className="book-grid">
+            {books
+              .filter((book) => book.category === category)
+              .map((book) => (
+                <BookCard key={book.id} book={book} onDelete={handleDelete} />
+              ))}
+          </div>
+        </section>
+      ))}
     </section>
   )
 }

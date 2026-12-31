@@ -19,5 +19,5 @@ test('shows the book title and author', () => {
   )
 
   expect(screen.getByText('Dune')).toBeInTheDocument()
-  expect(screen.getByText('Frank Herbert')).toBeInTheDocument()
+  expect(screen.getByText(/Frank Herbert/)).toBeInTheDocument()
 })

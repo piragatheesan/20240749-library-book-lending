@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
-import type { Book } from '../types/Book'
 import { useAuthStore } from '../store/authStore'
+import type { Book } from '../types/Book'
+import BookCover from './BookCover'
 import Button from './Button'
 
 interface BookCardProps {
@@ -13,23 +14,24 @@ function BookCard({ book, onDelete }: BookCardProps) {
 
   return (
     <article className="card h-100 shadow-sm book-card">
-      <div className="card-body d-flex flex-column">
-        <h2 className="card-title h5">
+      <BookCover book={book} />
+      <div className="card-body d-flex flex-column text-center">
+        <h3 className="card-title h6 book-title">
           <Link to={`/books/${book.id}`}>{book.title}</Link>
-        </h2>
-        <p className="card-text mb-1">{book.author}</p>
-        <p className="card-text text-secondary">{book.category} · {book.year}</p>
-        <p>
+        </h3>
+        <p className="card-text mb-1">by {book.author}</p>
+        <p className="card-text text-secondary">{book.year}</p>
+        <div className="mt-auto">
           <span className={`badge ${book.available ? 'text-bg-success' : 'text-bg-primary'}`}>
             {book.available ? 'Available' : 'Borrowed'}
           </span>
-        </p>
-        {token && (
-          <div className="d-flex gap-2 mt-auto">
-            <Link className="btn btn-outline-primary" to={`/books/${book.id}/edit`}>Edit</Link>
-            <Button label="Delete" onClick={() => onDelete(book.id)} />
-          </div>
-        )}
+          {token && (
+            <div className="d-flex justify-content-center gap-2 mt-3">
+              <Link className="btn btn-outline-primary" to={`/books/${book.id}/edit`}>Edit</Link>
+              <Button label="Delete" onClick={() => onDelete(book.id)} />
+            </div>
+          )}
+        </div>
       </div>
     </article>
   )

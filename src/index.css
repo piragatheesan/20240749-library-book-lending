@@ -78,3 +78,26 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 nav a:focus-visible, nav button:focus-visible { outline-color: #ffffff; }
 
 .book-card { padding: 0; }
+
+.genre-title { margin: 2rem 0 1rem; border-bottom: 3px solid #f2b705; padding-bottom: 0.25rem; }
+.book-grid { grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); }
+.book-card { padding: 0; overflow: hidden; }
+.book-cover { height: 9rem; display: grid; place-items: center; background: #14315c; color: #f2b705; font-size: 3.5rem; font-weight: 600; }
+.book-title { min-height: 2.8em; }
+.success { color: #166534; font-weight: 600; }
+footer { margin-top: 2rem; padding: 1rem; text-align: center; background: #14315c; color: #ffffff; }
+footer p { margin: 0; }
+
+img.book-cover { display: block; width: 100%; height: 16rem; object-fit: contain; background: #e9ecef; padding: 0.5rem; }
+.details img.book-cover { width: 12rem; height: 17rem; }
+
+#root { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; width: 100%; }
+.details { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 2rem; }
+.details-text { flex: 1; min-width: min(18rem, 100%); }
+
+.infobox { width: min(20rem, 100%); padding: 0.75rem; background: #ffffff; border: 1px solid #a2a9b1; }
+.infobox img.book-cover, .infobox .book-cover { width: 100%; height: 20rem; }
+.infobox table { width: 100%; margin-top: 0.75rem; }
+.infobox th, .infobox td { padding: 0.25rem; text-align: left; vertical-align: top; }
+.infobox { order: -1; }

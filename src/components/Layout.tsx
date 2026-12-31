@@ -25,6 +25,10 @@ function Layout() {
       <main>
         <Outlet />
       </main>
+
+      <footer>
+  <p>© 2026 Library Book Lending - 20240749</p>
+</footer>
     </>
   )
 }
