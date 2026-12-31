@@ -1,82 +1,12 @@
 [
-  {
-    "id": 1,
-    "title": "Harry Potter and the Philosopher's Stone",
-    "author": "J.K. Rowling",
-    "category": "Fantasy",
-    "year": 1997,
-    "available": true
-  },
-  {
-    "id": 2,
-    "title": "The Fellowship of the Ring",
-    "author": "J.R.R. Tolkien",
-    "category": "Fantasy",
-    "year": 1954,
-    "available": true
-  },
-  {
-    "id": 3,
-    "title": "A Game of Thrones",
-    "author": "George R.R. Martin",
-    "category": "Fantasy",
-    "year": 1996,
-    "available": false
-  },
-  {
-    "id": 4,
-    "title": "Pride and Prejudice",
-    "author": "Jane Austen",
-    "category": "Romance",
-    "year": 1813,
-    "available": true
-  },
-  {
-    "id": 5,
-    "title": "Jane Eyre",
-    "author": "Charlotte Brontë",
-    "category": "Romance",
-    "year": 1847,
-    "available": false
-  },
-  {
-    "id": 6,
-    "title": "Nineteen Eighty-Four",
-    "author": "George Orwell",
-    "category": "Dystopian",
-    "year": 1949,
-    "available": true
-  },
-  {
-    "id": 7,
-    "title": "Brave New World",
-    "author": "Aldous Huxley",
-    "category": "Dystopian",
-    "year": 1932,
-    "available": true
-  },
-  {
-    "id": 8,
-    "title": "Dune",
-    "author": "Frank Herbert",
-    "category": "Science Fiction",
-    "year": 1965,
-    "available": false
-  },
-  {
-    "id": 9,
-    "title": "The Martian",
-    "author": "Andy Weir",
-    "category": "Science Fiction",
-    "year": 2011,
-    "available": true
-  },
-  {
-    "id": 10,
-    "title": "The Da Vinci Code",
-    "author": "Dan Brown",
-    "category": "Thriller",
-    "year": 2003,
-    "available": false
-  }
+  {"id":1,"title":"Harry Potter and the Philosopher's Stone","author":"J.K. Rowling","category":"Fantasy","year":1997,"available":true,"cover":"covers/1.jpg","publisher":"Bloomsbury","country":"United Kingdom","description":"An orphaned boy learns he is a wizard and begins his first year at Hogwarts."},
+  {"id":2,"title":"The Fellowship of the Ring","author":"J.R.R. Tolkien","category":"Fantasy","year":1954,"available":true,"cover":"covers/2.jpg","publisher":"Allen & Unwin","country":"United Kingdom","description":"Frodo sets out with eight companions to destroy a dangerous ring."},
+  {"id":3,"title":"A Game of Thrones","author":"George R.R. Martin","category":"Fantasy","year":1996,"available":false,"cover":"covers/3.jpg","publisher":"Bantam Spectra","country":"United States","description":"Noble families struggle for power while an old threat stirs in the north."},
+  {"id":4,"title":"Pride and Prejudice","author":"Jane Austen","category":"Romance","year":1813,"available":true,"cover":"covers/4.jpg","publisher":"T. Egerton","country":"United Kingdom","description":"Elizabeth Bennet and Mr Darcy overcome first impressions and pride."},
+  {"id":5,"title":"Jane Eyre","author":"Charlotte Brontë","category":"Romance","year":1847,"available":false,"cover":"covers/5.jpg","publisher":"Smith, Elder & Co.","country":"United Kingdom","description":"A young governess seeks love and independence while her employer hides a secret."},
+  {"id":6,"title":"Nineteen Eighty-Four","author":"George Orwell","category":"Dystopian","year":1949,"available":true,"cover":"covers/6.jpg","publisher":"Secker & Warburg","country":"United Kingdom","description":"Winston Smith rebels in a state that watches and controls its citizens."},
+  {"id":7,"title":"Brave New World","author":"Aldous Huxley","category":"Dystopian","year":1932,"available":true,"cover":"covers/7.jpg","publisher":"Chatto & Windus","country":"United Kingdom","description":"A seemingly perfect society keeps order through conditioning and pleasure."},
+  {"id":8,"title":"Dune","author":"Frank Herbert","category":"Science Fiction","year":1965,"available":false,"cover":"covers/8.jpg","publisher":"Chilton Books","country":"United States","description":"Paul Atreides fights to survive on a desert planet that holds a precious spice."},
+  {"id":9,"title":"The Martian","author":"Andy Weir","category":"Science Fiction","year":2011,"available":true,"cover":"covers/9.jpg","publisher":"Self-published","country":"United States","description":"An astronaut stranded on Mars uses science to stay alive."},
+  {"id":10,"title":"The Da Vinci Code","author":"Dan Brown","category":"Thriller","year":2003,"available":false,"cover":"covers/10.jpg","publisher":"Doubleday","country":"United States","description":"A murder in the Louvre leads to a hunt through hidden clues."}
 ]
