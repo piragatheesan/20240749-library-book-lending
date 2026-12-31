@@ -101,3 +101,14 @@ main { flex: 1; width: 100%; }
 .infobox table { width: 100%; margin-top: 0.75rem; }
 .infobox th, .infobox td { padding: 0.25rem; text-align: left; vertical-align: top; }
 .infobox { order: -1; }
+.not-found {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.not-found h1 { font-size: clamp(2.5rem, 8vw, 5rem); }
